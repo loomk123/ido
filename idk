@@ -1,0 +1,19 @@
+local player = game.Players.LocalPlayer
+
+local screenGui = script.Parent
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 200, 0, 50)
+button.Position = UDim2.new(0.5, -100, 0.5, -25)
+button.Text = "Fire CoinEvent"
+button.Parent = screenGui
+
+button.MouseButton1Click:Connect(function()
+	local args = {
+		99999999999999999999999999999
+	}
+
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("CoinEvent")
+		:FireServer(unpack(args))
+end)
